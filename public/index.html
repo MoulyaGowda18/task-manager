@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Basecamp — Task Manager</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- AUTH VIEW -->
+<div id="auth-view" class="auth-view">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="auth-brand-mark">◆</span>
+      <span class="auth-brand-name">Basecamp</span>
+    </div>
+    <p class="auth-tagline">A quiet place to run your work.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Sign in</button>
+      <button class="auth-tab" data-tab="register">Create account</button>
+    </div>
+
+    <form id="login-form" class="auth-form">
+      <label>Email
+        <input type="email" name="email" required autocomplete="email" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required autocomplete="current-password" />
+      </label>
+      <p class="auth-error" id="login-error"></p>
+      <button type="submit" class="btn btn-primary">Sign in</button>
+    </form>
+
+    <form id="register-form" class="auth-form hidden">
+      <label>Name
+        <input type="text" name="name" required autocomplete="name" />
+      </label>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required minlength="6" autocomplete="new-password" />
+      </label>
+      <p class="auth-error" id="register-error"></p>
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+  </div>
+</div>
+
+<!-- APP VIEW -->
+<div id="app-view" class="app-view hidden">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="auth-brand-mark">◆</span>
+      <span class="auth-brand-name">Basecamp</span>
+    </div>
+    <div class="topbar-status">
+      <span id="sync-dot" class="sync-dot"></span>
+      <span id="sync-label">connecting…</span>
+    </div>
+    <div class="topbar-user">
+      <span id="user-name"></span>
+      <button id="logout-btn" class="btn btn-ghost">Sign out</button>
+    </div>
+  </header>
+
+  <main class="board-shell">
+    <div class="board-controls">
+      <button id="new-task-btn" class="btn btn-primary">+ New task</button>
+      <input id="search-input" type="search" placeholder="Search tasks…" />
+      <select id="priority-filter">
+        <option value="">All priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+
+    <div class="board" id="board">
+      <section class="column" data-status="todo">
+        <h2 class="column-title"><span class="dot dot-todo"></span>To do <span class="count" id="count-todo">0</span></h2>
+        <div class="column-list" id="list-todo"></div>
+      </section>
+      <section class="column" data-status="in-progress">
+        <h2 class="column-title"><span class="dot dot-progress"></span>In progress <span class="count" id="count-in-progress">0</span></h2>
+        <div class="column-list" id="list-in-progress"></div>
+      </section>
+      <section class="column" data-status="done">
+        <h2 class="column-title"><span class="dot dot-done"></span>Done <span class="count" id="count-done">0</span></h2>
+        <div class="column-list" id="list-done"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- TASK MODAL -->
+<div id="task-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">New task</h3>
+      <button id="modal-close" class="btn btn-ghost">✕</button>
+    </div>
+    <form id="task-form">
+      <input type="hidden" name="id" />
+      <label>Title
+        <input type="text" name="title" required maxlength="120" />
+      </label>
+      <label>Description
+        <textarea name="description" rows="3" maxlength="1000"></textarea>
+      </label>
+      <div class="form-row">
+        <label>Status
+          <select name="status">
+            <option value="todo">To do</option>
+            <option value="in-progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label>Priority
+          <select name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+      </div>
+      <label>Due date
+        <input type="date" name="due_date" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="delete-task-btn" class="btn btn-danger hidden">Delete</button>
+        <div class="modal-actions-right">
+          <button type="button" id="cancel-task-btn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save task</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
